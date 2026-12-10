@@ -8,7 +8,7 @@ Annual hours in the Netherlands fell from about 3,300 in 1870 to 1,350 in 2000, 
 
 ## Data and limits
 
-[Download the CSV](data/working-hours.csv). There are 182 observations: 14 countries and 13 benchmark columns. These are selected benchmarks, not observations for every year. Regional aggregates from the source table are excluded.
+[Download the CSV](https://datahub.io/core/working-hours-historical/_r/-/data/working-hours.csv). There are 182 observations: 14 countries and 13 benchmark columns. These are selected benchmarks, not observations for every year. Regional aggregates from the source table are excluded.
 
 - `country`: source country label, expanding U.K. and U.S. to United Kingdom and United States.
 - `year`: benchmark column label, retained as the country–year key.
