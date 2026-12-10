@@ -1,7 +1,7 @@
 {
   "name": "working-hours-historical",
   "title": "Historical working hours, 1870–2000",
-  "description": "Frozen transcription of Huberman and Minns (2007), Table 3: annual hours of work for 14 countries at 13 benchmark years, with predicted values and Spain’s 1936 observation identified.",
+  "description": "Annual hours of work for 14 countries at 13 benchmark years, 1870–2000, from Huberman and Minns (2007).",
   "status": "structured",
   "version": "1.0.0",
   "homepage": "https://doi.org/10.1016/j.eeh.2007.03.002",
