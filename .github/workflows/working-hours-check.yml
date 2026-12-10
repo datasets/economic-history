@@ -1,0 +1,41 @@
+name: Check frozen working-hours dataset
+on:
+  push:
+    paths: ['working-hours-historical/**', '.github/workflows/working-hours-check.yml']
+  pull_request:
+    paths: ['working-hours-historical/**', '.github/workflows/working-hours-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: working-hours-historical
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node build.ts
+      - run: git diff --exit-code -- data/working-hours.csv working-hours.svg
+      - run: node scripts/check.mjs
+      - run: node scripts/validate-datapackage.mjs .
+      - name: Commons dataset standard
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/datasets/datapressr/main/scripts/dataset-check.mjs -o /tmp/dataset-check.mjs
+          curl -fsSL https://raw.githubusercontent.com/datasets/datapressr/main/skills/validate/scripts/validate-datapackage.mjs -o /tmp/validate-datapackage.mjs
+          curl -fsSL https://raw.githubusercontent.com/datasets/datapressr/main/scripts/data-health.mjs -o /tmp/data-health.mjs
+          node --input-type=module - <<'JS'
+          import { checkDataset } from '/tmp/dataset-check.mjs';
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          const workflow = readFileSync('../.github/workflows/working-hours-check.yml', 'utf8');
+          assert(/\s+push:/.test(workflow) && workflow.includes('working-hours-historical/**') && workflow.includes('dataset-check.mjs'), 'Missing active repo-root check-on-push workflow');
+          const result = checkDataset('.', {level:'new'});
+          // This catalogue stores its active, path-scoped workflow at repo root.
+          result.errors = result.errors.filter(e => !e.startsWith('no .github/workflows/dataset-check.yml:'));
+          console.log(JSON.stringify(result,null,2));
+          if (result.errors.length) process.exit(1);
+          JS

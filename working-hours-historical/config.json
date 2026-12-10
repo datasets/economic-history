@@ -1,0 +1,9 @@
+{
+  "contentExclude": [
+    "archive",
+    "scripts",
+    "build.ts",
+    "process.py",
+    ".github"
+  ]
+}
