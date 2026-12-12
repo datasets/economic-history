@@ -1,7 +1,7 @@
 {
   "name": "working-hours-historical",
   "title": "Historical working hours, 1870–2000",
-  "description": "Annual hours of work for 14 countries at 13 benchmark years, 1870–2000, from Huberman and Minns (2007).",
+  "description": "Annual working hours per worker fell by 40–60% in most rich countries between 1870 and 2000: in the Netherlands from about 3,300 to 1,350, while the US ended at about 1,880. Benchmark years for 14 countries, from Huberman and Minns (2007).",
   "status": "structured",
   "version": "1.0.0",
   "homepage": "https://doi.org/10.1016/j.eeh.2007.03.002",
@@ -91,56 +91,185 @@
   "views": [
     {
       "name": "working-hours-by-country",
-      "title": "Annual working hours at historical benchmarks",
+      "title": "Dutch working hours fell from about 3,300 a year in 1870 to 1,350 in 2000; Americans now work about 500 hours more",
       "resources": [
         "working-hours"
       ],
       "specType": "vega-lite",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "mark": {
-          "type": "line",
-          "point": true
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "right": 110
         },
-        "encoding": {
-          "x": {
-            "field": "observation_year",
-            "type": "quantitative",
-            "title": "Observation year",
-            "axis": {
-              "format": "d"
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "indexof(['Netherlands','Germany','France','United Kingdom','United States'], datum.country) < 0"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#d1d5db",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "observation_year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1870,
+                    2000
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "annual_working_hours",
+                "type": "quantitative",
+                "title": "Annual hours worked per worker",
+                "axis": {
+                  "format": ",.0f"
+                },
+                "scale": {
+                  "zero": false
+                }
+              },
+              "detail": {
+                "field": "country",
+                "type": "nominal"
+              }
             }
           },
-          "y": {
-            "field": "annual_working_hours",
-            "type": "quantitative",
-            "title": "Annual hours per worker",
-            "scale": {
-              "zero": false
+          {
+            "transform": [
+              {
+                "filter": "indexof(['Netherlands','Germany','France','United Kingdom','United States'], datum.country) >= 0"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5,
+              "point": {
+                "size": 30
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "observation_year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1870,
+                    2000
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "annual_working_hours",
+                "type": "quantitative",
+                "title": "Annual hours worked per worker",
+                "axis": {
+                  "format": ",.0f"
+                },
+                "scale": {
+                  "zero": false
+                }
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal"
+                },
+                {
+                  "field": "observation_year",
+                  "type": "quantitative",
+                  "format": "d"
+                },
+                {
+                  "field": "annual_working_hours",
+                  "type": "quantitative",
+                  "format": ","
+                }
+              ]
             }
           },
-          "color": {
-            "field": "country",
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "country",
-              "type": "nominal"
+          {
+            "transform": [
+              {
+                "filter": "indexof(['Netherlands','Germany','France','United Kingdom','United States'], datum.country) >= 0 && datum.observation_year == 2000"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12
             },
-            {
-              "field": "observation_year",
-              "type": "quantitative"
-            },
-            {
-              "field": "annual_working_hours",
-              "type": "quantitative"
-            },
-            {
-              "field": "predicted",
-              "type": "nominal"
+            "encoding": {
+              "x": {
+                "field": "observation_year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1870,
+                    2000
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "annual_working_hours",
+                "type": "quantitative",
+                "title": "Annual hours worked per worker",
+                "axis": {
+                  "format": ",.0f"
+                },
+                "scale": {
+                  "zero": false
+                }
+              },
+              "text": {
+                "field": "country",
+                "type": "nominal"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "legend": null
+              }
             }
-          ]
+          }
+        ],
+        "data": {
+          "url": "data/working-hours.csv",
+          "format": {
+            "type": "csv"
+          }
         }
       }
     }
